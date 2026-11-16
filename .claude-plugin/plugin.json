@@ -1,0 +1,24 @@
+{
+  "name": "synaptagrid",
+  "version": "1.0.0",
+  "license": "Apache-2.0",
+  "description": "Work with your SynaptaGrid workspace from chat. Inspect record types, schemas and records in Data; build and inspect Automation workflows; and use your workspace's enabled audit, support and notification services. Sign in with your own SynaptaGrid account. Available tools and changes depend on your permissions and enabled products. The companion skill explains workspace selection, discovery and safe changes. This is the workspace connector; platform operators use SynaptaGrid Operator. Installing the package does not create an account, buy a plan, grant access or authorize changes.",
+  "author": {
+    "name": "SynaptaGrid",
+    "url": "https://www.synaptagrid.io"
+  },
+  "homepage": "https://www.synaptagrid.io/assistant",
+  "keywords": [
+    "synaptagrid",
+    "data",
+    "automation",
+    "workspace",
+    "mcp"
+  ],
+  "displayName": "SynaptaGrid",
+  "icon": "./assets/icon-256.png",
+  "documentationUrl": "https://www.synaptagrid.io/docs/assistant#mcp",
+  "supportUrl": "https://www.synaptagrid.io/support",
+  "privacyPolicyUrl": "https://www.synaptagrid.io/privacy",
+  "termsOfServiceUrl": "https://www.synaptagrid.io/terms"
+}

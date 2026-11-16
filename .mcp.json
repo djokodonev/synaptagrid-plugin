@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "synaptagrid": {
+      "type": "http",
+      "url": "https://ai-api.synaptagrid.io/v1/egav-ai/mcp"
+    }
+  }
+}
