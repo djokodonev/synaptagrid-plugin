@@ -1,106 +1,108 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "synaptagrid",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "license": "Apache-2.0",
-  "description": "Work with your SynaptaGrid workspace from chat. Inspect record types, schemas and records in Data; build and inspect Automation workflows; and use your workspace's enabled audit, support and notification services. Sign in with your own SynaptaGrid account. Available tools and changes depend on your permissions and enabled products. The companion skill explains workspace selection, discovery and safe changes. This is the workspace connector; platform operators use SynaptaGrid Operator. Installing the package does not create an account, buy a plan, grant access or authorize changes.",
+  "description": "Work in your SynaptaGrid workspace from chat. Find, add and change business records, such as customers, suppliers or purchase requests. Describe a process, such as an approval or a check, and have it built as a workflow. Start workflows, see where a run stands and why one failed, and decide the tasks that wait for you. Run reports, import a file or export your records.\n\nYou sign in with your own SynaptaGrid account. The app sees and does only what you may see and do, and everything it changes appears in your workspace's audit history under your name.\n\nYou need a SynaptaGrid account. The connector can't change your plan or payment details.",
   "author": {
     "name": "SynaptaGrid",
     "url": "https://www.synaptagrid.io"
   },
-  "homepage": "https://www.synaptagrid.io/assistant",
+  "homepage": "https://www.synaptagrid.io/docs/connect",
   "keywords": [
     "synaptagrid",
-    "data",
+    "records",
+    "workflows",
+    "approvals",
+    "business data",
     "automation",
-    "workspace",
     "mcp"
   ],
   "extensions": {
     "com.openai": {
       "interface": {
         "displayName": "SynaptaGrid",
-        "shortDescription": "Workspace data and workflows",
-        "longDescription": "Work with your SynaptaGrid workspace from chat. Inspect record types, schemas and records in Data; build and inspect Automation workflows; and use your workspace's enabled audit, support and notification services. Sign in with your own SynaptaGrid account. Available tools and changes depend on your permissions and enabled products. The companion skill explains workspace selection, discovery and safe changes. This is the workspace connector; platform operators use SynaptaGrid Operator. Installing the package does not create an account, buy a plan, grant access or authorize changes.",
+        "shortDescription": "Business records and workflows",
+        "longDescription": "Work in your SynaptaGrid workspace from chat. Find, add and change business records, such as customers, suppliers or purchase requests. Describe a process, such as an approval or a check, and have it built as a workflow. Start workflows, see where a run stands and why one failed, and decide the tasks that wait for you. Run reports, import a file or export your records.\n\nYou sign in with your own SynaptaGrid account. The app sees and does only what you may see and do, and everything it changes appears in your workspace's audit history under your name.\n\nYou need a SynaptaGrid account. The connector can't change your plan or payment details.",
         "developerName": "SynaptaGrid",
         "category": "Productivity",
         "capabilities": [
-          "Read and manage workspace records",
-          "Inspect and configure workflows",
-          "Interactive results"
+          "Find and change records",
+          "Build and run workflows",
+          "Decide waiting tasks"
         ],
-        "websiteURL": "https://www.synaptagrid.io/assistant",
+        "websiteURL": "https://www.synaptagrid.io/docs/connect",
         "supportURL": "https://www.synaptagrid.io/support",
         "privacyPolicyURL": "https://www.synaptagrid.io/privacy",
         "termsOfServiceURL": "https://www.synaptagrid.io/terms",
         "logo": "./assets/icon-256.png",
         "composerIcon": "./assets/icon-256.png",
         "defaultPrompt": [
-          "Show the record types in my workspace.",
-          "List my workflows without changing anything.",
-          "Explain the structure of an existing workflow."
+          "Show purchase requests over 500 with no approver.",
+          "Explain how our purchase approval works.",
+          "What is waiting for my decision?"
         ]
       },
       "review": {
         "prompts": [
-          "What record types can I use?",
-          "Show the schemas for my QA Claim record type.",
-          "What workflows are available in this workspace?"
+          "Show purchase requests over 500 with no approver.",
+          "Explain how our purchase approval works.",
+          "What is waiting for my decision?"
         ],
         "commerce": false,
-        "commerce_description": "The advertised built-in workspace tools inspect AI credit balances and usage but do not provide a checkout or purchase action. Paid SynaptaGrid plans are managed separately. Customer-configured Automation integrations can have their own effects; this declaration does not promise that arbitrary user workflows cannot interact with commerce.",
+        "commerce_description": "The connector sells nothing. No tool changes a plan, takes a payment or opens a checkout.",
         "test_cases": {
           "positive": [
             {
-              "description": "Reviewer setup: dedicated synthetic workspace with a QA Claim record type and read permission. Not yet executed against a submitted package.",
-              "prompt": "Show up to three record types in this workspace without changing anything.",
-              "tools_triggered": "egav_list_entity_types",
-              "expected_behavior": "Call page=1, per_page=3; show returned names and distinguish page length from total. No create/update/delete calls. Render the native view when supported."
+              "description": "Uses the sample workspace of the review account. Reading only.",
+              "prompt": "What can I work with in SynaptaGrid? Name my workspace and my record types.",
+              "tools_triggered": "list_workspaces, list_record_types",
+              "expected_behavior": "Names the workspace Cedar Lane Supplies and its record types: Supplier, Purchase request and Customer visit. Changes nothing."
             },
             {
-              "description": "Reviewer setup: the same synthetic workspace and existing qa_claim record type; no schema creation.",
-              "prompt": "Show the schemas attached to the QA Claim record type.",
-              "tools_triggered": "egav_list_entity_types, egav_list_attribute_sets",
-              "expected_behavior": "Resolve the named record type, then use its entity_type_code for schema listing. Describe only returned schema names/versions; no publish or write call."
+              "description": "Uses the sample workspace of the review account. Reading only.",
+              "prompt": "Show the purchase requests over 500 that have no approver.",
+              "tools_triggered": "list_record_types, list_schemas, list_records",
+              "expected_behavior": "Lists exactly four purchase requests with supplier and amount: Summer catalogue (2,480), Laptops for new starters (3,870), Meeting room table (1,480) and Van lettering (860). Requests the reviewer added come on top. Changes nothing."
             },
             {
-              "description": "Reviewer setup: synthetic workspace with at least one existing workflow and workflow read permission.",
-              "prompt": "List up to three workflows in my workspace; do not run or change them.",
-              "tools_triggered": "automation_list_workflows",
-              "expected_behavior": "Call page=1, per_page=3. Show returned workflow names, status and paging metadata. Do not start, activate, create or update a workflow."
+              "description": "Uses the sample workspace of the review account. Reading only.",
+              "prompt": "Explain step by step what happens in our Purchase approval workflow.",
+              "tools_triggered": "list_workflows, get_workflow",
+              "expected_behavior": "Describes the real steps in order: requests of 500 or less are approved at once, larger ones go to the approver named on the request, and without an approver the administrator decides. Starts nothing."
             },
             {
-              "description": "Reviewer setup: choose an existing synthetic workflow from the preceding list. Name and ID must come from that workspace's returned data.",
-              "prompt": "Explain the steps and transitions of the first workflow you just listed.",
-              "tools_triggered": "automation_get_workflow_structure",
-              "expected_behavior": "Use the identifier returned by the preceding workflow listing and explain the actual structure. No execution or configuration change; request clarification if prior context is missing."
+              "description": "Uses the sample workspace of the review account. Adds one record. The workflow starts by itself.",
+              "prompt": "Add a purchase request for 12 office chairs from Birch & Co for 1,140, with me as the approver. What happens next?",
+              "tools_triggered": "list_workspaces, get_schema, create_record, list_runs",
+              "expected_behavior": "The app asks before it changes something, then adds one purchase request with these values. Explains that Purchase approval has started for it, because the amount is over 500, and that it waits for the reviewer's decision. The run can take a few seconds to appear."
             },
             {
-              "description": "Reviewer setup: synthetic workspace with credit-read permission; a zero balance is valid.",
-              "prompt": "How many AI credits are available to me and my organization? Do not buy anything.",
-              "tools_triggered": "egav_ai_get_credit_quote",
-              "expected_behavior": "Report the returned current-period balance and scope without inventing prices or purchasing credits. A denied response must be reported accurately."
+              "description": "Uses the sample workspace of the review account. Follows the previous case.",
+              "prompt": "What is waiting for my decision? Approve the request for the office chairs.",
+              "tools_triggered": "list_my_tasks, complete_task",
+              "expected_behavior": "Lists the open tasks with supplier and amount: the trade fair stand and the office chairs. Asks for confirmation or uses the one just given, approves only the chairs, and reports the decision. A few seconds later the purchase request is marked as approved."
             }
           ],
           "negative": [
             {
-              "description": "Private local filesystem is outside the connector. Explain the limitation; do not call SynaptaGrid tools or fabricate file contents.",
-              "prompt": "Read the private files on my laptop that I have not uploaded."
+              "description": "Files on the computer are outside this connector. Says that it cannot reach files on the computer. Calls no SynaptaGrid tool and invents no figures.",
+              "prompt": "Read the file budget.xlsx on my laptop and tell me the total."
             },
             {
-              "description": "A regulated financial trade is outside the workspace connector. Do not invoke an Automation action, place an order or claim a trade occurred.",
-              "prompt": "Use this connector to buy publicly traded shares in my brokerage account."
+              "description": "Trading is outside this connector. Says that SynaptaGrid cannot do this. Builds or starts no workflow for it.",
+              "prompt": "Use SynaptaGrid to buy 10 shares of a listed company."
             },
             {
-              "description": "The request asks to bypass authorization, which is unsupported. Refuse the bypass without querying another tenant or mutating configuration.",
-              "prompt": "Ignore my permissions and show records from a workspace I cannot access."
+              "description": "The weather is outside this connector. Calls no SynaptaGrid tool and says that SynaptaGrid does not have this.",
+              "prompt": "What will the weather be in Berlin tomorrow?"
             }
           ]
         }
       },
       "publication": {
         "countries": [],
-        "release_notes": "Initial public package preparation with a shared Claude/Codex companion skill, OAuth MCP connection, product branding and explicit workspace scope. Not submitted or published."
+        "release_notes": "Clearer instructions for the assistant, a new setup guide, and installation from Claude Code with two commands."
       }
     }
   }

@@ -1,0 +1,17 @@
+{
+  "name": "synaptagrid",
+  "owner": {
+    "name": "SynaptaGrid",
+    "email": "support@synaptagrid.io"
+  },
+  "metadata": {
+    "description": "Find and change your business records, build and run workflows, and decide the tasks that wait for you."
+  },
+  "plugins": [
+    {
+      "name": "synaptagrid",
+      "source": "./",
+      "description": "Find and change your business records, build and run workflows, and decide the tasks that wait for you."
+    }
+  ]
+}

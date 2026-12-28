@@ -1,11 +1,53 @@
-# SynaptaGrid
+# SynaptaGrid for Claude and Codex
 
-Workspace Data and Automation through your own OAuth connection. This package includes one shared Agent Skills SKILL.md, portable plugin.json/mcp.json, and Claude Code/Codex adapters.
+Work in your SynaptaGrid workspace from your AI app: find and change records, set up record types, build and run workflows, see why a run failed, and decide the tasks that wait for you.
 
-For Claude web/Desktop, add the remote connector shown in Portal > AI > Connect MCP and sign in, then upload the companion skill ZIP from https://www.synaptagrid.io/skills/synaptagrid.zip separately. A full plugin ZIP is not the standalone skill ZIP.
+This plugin adds two things:
 
-Claude Code: load this folder with `claude --plugin-dir <folder>` for local validation, then use `/mcp` to sign in. The same skill can be installed separately under `~/.claude/skills/synaptagrid/`. Codex: use the supported local-plugin marketplace workflow, or add the endpoint with `codex mcp add synaptagrid --url https://ai-api.synaptagrid.io/v1/egav-ai/mcp` and `codex mcp login synaptagrid`; install the same standalone skill under `~/.agents/skills/synaptagrid/`. Restart or begin a new chat after installing a skill.
+- the **SynaptaGrid connector**, which signs in with your own account
+- a **skill** that tells the app which tool to use for what
 
-Use your workspace account. Installing does not grant permissions. Platform operators need the separate SynaptaGrid Operator package.
+## Before you start
 
-This is a prepared public upload, not a submitted or approved listing. Review cases are planned. No demo URL, reviewer credentials or legal attestations are included. Publisher verification, policy coverage, current tool scans, dedicated reviewer access, demo and actual host review remain required before submission.
+You need a SynaptaGrid account. [Start a free trial](https://www.synaptagrid.io/pricing) if you have none.
+
+## Install
+
+**Claude Code**
+
+```
+claude plugin marketplace add djokodonev/synaptagrid-plugin
+claude plugin install synaptagrid@synaptagrid
+```
+
+Then type `/mcp`, choose `synaptagrid` and sign in.
+
+**Claude, ChatGPT, Codex, VS Code and others:** follow the steps for your app at https://www.synaptagrid.io/docs/connect.
+
+## Try it
+
+- Which record types do I have in SynaptaGrid?
+- Which workflow runs failed this week, and why?
+- Create a record type for supplier contracts with a start date, an end date and a contact. Show me the plan first.
+
+## Access and data
+
+- The app works with your account. It can't see or do anything you can't.
+- Members can read through the app. An administrator has to allow a member to make changes from it.
+- It reaches only the workspaces you belong to. A request for another organization's workspace is refused before any data is read.
+- What it does appears in your workspace's audit history under your name.
+- Your AI app asks before it uses a tool that changes data, unless you have switched that off.
+- It can't change your plan or payment details.
+- What the app reads is handled by the app's provider under your agreement with them.
+
+Disconnect at any time: in the SynaptaGrid portal, click your name, then My profile > Security > Connected applications.
+
+[Privacy](https://www.synaptagrid.io/privacy) | [Terms](https://www.synaptagrid.io/terms) | [Security](https://www.synaptagrid.io/security)
+
+## Help
+
+Write to support@synaptagrid.io. Please don't post workspace data in a public issue.
+
+## License
+
+The files in this repository are under the Apache License 2.0. The SynaptaGrid service has its own terms.

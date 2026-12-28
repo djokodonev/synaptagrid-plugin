@@ -1,23 +1,25 @@
 {
   "name": "synaptagrid",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "license": "Apache-2.0",
-  "description": "Work with your SynaptaGrid workspace from chat. Inspect record types, schemas and records in Data; build and inspect Automation workflows; and use your workspace's enabled audit, support and notification services. Sign in with your own SynaptaGrid account. Available tools and changes depend on your permissions and enabled products. The companion skill explains workspace selection, discovery and safe changes. This is the workspace connector; platform operators use SynaptaGrid Operator. Installing the package does not create an account, buy a plan, grant access or authorize changes.",
+  "description": "Work in your SynaptaGrid workspace from chat. Find, add and change business records, such as customers, suppliers or purchase requests. Describe a process, such as an approval or a check, and have it built as a workflow. Start workflows, see where a run stands and why one failed, and decide the tasks that wait for you. Run reports, import a file or export your records.\n\nYou sign in with your own SynaptaGrid account. The app sees and does only what you may see and do, and everything it changes appears in your workspace's audit history under your name.\n\nYou need a SynaptaGrid account. The connector can't change your plan or payment details.",
   "author": {
     "name": "SynaptaGrid",
     "url": "https://www.synaptagrid.io"
   },
-  "homepage": "https://www.synaptagrid.io/assistant",
+  "homepage": "https://www.synaptagrid.io/docs/connect",
   "keywords": [
     "synaptagrid",
-    "data",
+    "records",
+    "workflows",
+    "approvals",
+    "business data",
     "automation",
-    "workspace",
     "mcp"
   ],
   "displayName": "SynaptaGrid",
   "icon": "./assets/icon-256.png",
-  "documentationUrl": "https://www.synaptagrid.io/docs/assistant#mcp",
+  "documentationUrl": "https://www.synaptagrid.io/docs/connect",
   "supportUrl": "https://www.synaptagrid.io/support",
   "privacyPolicyUrl": "https://www.synaptagrid.io/privacy",
   "termsOfServiceUrl": "https://www.synaptagrid.io/terms"

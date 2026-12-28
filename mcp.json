@@ -3,14 +3,16 @@
   "mcpServers": {
     "synaptagrid": {
       "type": "streamable-http",
-      "url": "https://ai-api.synaptagrid.io/v1/egav-ai/mcp",
+      "url": "https://ai-api.synaptagrid.io/connect",
       "extensions": {
         "com.openai": {
           "auth": {
             "type": "oauth",
             "client": {
               "mode": "cimd"
-            }
+            },
+            "authorizationUrl": "https://authn-api.synaptagrid.io/v1/authn/public/oidc/authorize",
+            "tokenUrl": "https://authn-api.synaptagrid.io/v1/authn/public/oidc/token"
           }
         }
       }
