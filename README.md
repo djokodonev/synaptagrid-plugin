@@ -36,7 +36,9 @@ Then type `/mcp`, choose `synaptagrid` and sign in.
 - Members can read through the app. An administrator has to allow a member to make changes from it.
 - It reaches only the workspaces you belong to. A request for another organization's workspace is refused before any data is read.
 - What it does appears in your workspace's audit history under your name.
-- Your AI app asks before it uses a tool that changes data, unless you have switched that off.
+- Your AI app's permission settings decide whether it asks before it changes data, and it may not ask. In Claude, set the tools to
+  'Always ask' to be asked every time. An administrator can switch off Use MCP client approvals in the portal, under
+  AI > Assistants & tools.
 - It can't change your plan or payment details.
 - What the app reads is handled by the app's provider under your agreement with them.
 

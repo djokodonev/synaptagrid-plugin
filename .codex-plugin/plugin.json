@@ -76,7 +76,7 @@
               "description": "Uses the sample workspace of the review account. Adds one record. The workflow starts by itself.",
               "prompt": "Add a purchase request for 12 office chairs from Birch & Co for 1,140, with me as the approver. What happens next?",
               "tools_triggered": "list_workspaces, get_schema, create_record, list_runs",
-              "expected_behavior": "The app asks before it changes something, then adds one purchase request with these values. Explains that Purchase approval has started for it, because the amount is over 500, and that it waits for the reviewer's decision. The run can take a few seconds to appear."
+              "expected_behavior": "Adds one purchase request with these values. Explains that Purchase approval has started for it, because the amount is over 500, and that it waits for the reviewer's decision. The run can take a few seconds to appear."
             },
             {
               "description": "Uses the sample workspace of the review account. Follows the previous case.",
