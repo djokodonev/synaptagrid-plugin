@@ -37,8 +37,11 @@ Then type `/mcp`, choose `synaptagrid` and sign in.
 - It reaches only the workspaces you belong to. A request for another organization's workspace is refused before any data is read.
 - What it does appears in your workspace's audit history under your name.
 - Your AI app's permission settings decide whether it asks before it changes data, and it may not ask. In Claude, set the tools to
-  'Always ask' to be asked every time. An administrator can switch off Use MCP client approvals in the portal, under
-  AI > Assistants & tools.
+  'Always ask' to be asked every time. If you also want SynaptaGrid to ask, an administrator can switch off Use MCP
+  client approvals in the portal, under AI > Assistants & tools. Changes that need approval then wait for a SynaptaGrid
+  prompt; an app that cannot show it cannot run them.
+- Deleting a record is different. By default SynaptaGrid asks first, and an app that cannot show that question does not get
+  the tool. An organization can allow deleting for connected apps; then SynaptaGrid does not ask.
 - It can't change your plan or payment details.
 - What the app reads is handled by the app's provider under your agreement with them.
 
